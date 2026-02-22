@@ -3,7 +3,6 @@ import CalculatorButton from "@/component/CalculatorButton";
 import ThemeText from "@/component/ThemeText";
 import { useCalculator } from "@/hooks/useCalculator";
 import { globalStyles } from "@/style/global.style";
-import { BlurView } from "expo-blur";
 import React, { useRef, useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
@@ -28,25 +27,6 @@ const CalculatorApp = () => {
 
   const handleClean = () => {
     clean();
-
-    setShowOverlay(true);
-    slideAnim.setValue(-300);
-
-    Animated.timing(slideAnim, {
-      toValue: 0,
-      duration: 10,
-      useNativeDriver: true,
-    }).start(() => {
-      setTimeout(() => {
-        Animated.timing(slideAnim, {
-          toValue: 500, // Sale por la derecha
-          duration: 400,
-          useNativeDriver: true,
-        }).start(() => {
-          setShowOverlay(false); // Oculta todo al finalizar
-        });
-      }, 1500); // Tiempo que permanece visible en el centro (1.5 segundos)
-    });
   };
 
   return (
@@ -63,14 +43,6 @@ const CalculatorApp = () => {
         {/* Overlay con blur + imagen animada (solo cuando showOverlay es true) */}
         {showOverlay && (
           <>
-            {/* Blur que cubre toda el área de resultados */}
-            <BlurView
-              intensity={100} // Ajusta entre 60-100 según el efecto deseado
-              style={StyleSheet.absoluteFill}
-              tint="light" // "dark", "light" o "default"
-            />
-
-            {/* Imagen que se desliza */}
             <Animated.Image
               source={Hands} // Podés cambiar por otra imagen si querés
               style={[
@@ -238,7 +210,7 @@ const styles = StyleSheet.create({
   },
   slidingImage: {
     position: "absolute",
-    top: "50%",
+    top: "60%",
     left: "50%",
     transform: [{ translateX: -90 }, { translateY: -90 }], // Centra la imagen
     zIndex: 10, // Encima del blur

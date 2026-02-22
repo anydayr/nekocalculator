@@ -40,13 +40,6 @@ const CalculatorButton = ({
           { shouldPlay: false },
         );
         catSoundRef.current = catSound;
-
-        // Cargar cat1.mp3
-        const { sound: cat1Sound } = await Audio.Sound.createAsync(
-          require("@/assets/sounds/cat2.mp3"),
-          { shouldPlay: false },
-        );
-        cat1SoundRef.current = cat1Sound;
       } catch (error) {
         console.log("Error cargando sonidos:", error);
       }
